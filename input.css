@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sidebar transitions */
+.admin-sidebar {
+  transition: all 0.3s ease;
+}
+
+/* Content offset for desktop sidebar */
+@media (min-width: 1024px) {
+  .admin-content {
+    margin-left: 16rem;
+    transition: margin-left 0.3s ease;
+  }
+}
+
+/* Collapsed mode */
+.sidebar-collapsed .admin-content {
+  margin-left: 4rem;
+}
+
+/* Mobile sidebar slide */
+.admin-sidebar--mobile {
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar--mobile.open {
+  transform: translateX(0);
+}
+
+/* General layout */
+.admin-container {
+  max-width: 100% !important;
+  margin: 0 auto;
+  background: white;
+  min-height: 100vh;
+}
+
+.truncate-10 {
+  display: inline-block;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prose {
+  max-width: 480px;
+  /* Match .mobile-container di app.css */
+  margin: 0 auto;
+  /* Center jika perlu */
+}
+
+.prose-sm {
+  font-size: 0.875rem;
+  line-height: 1.7142857;
+}
+
+/* Sisanya sama seperti sebelumnya: h1/h2/p/img/mark */
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+  display: block;
+}
+
+.prose mark {
+  background-color: #fef08a;
+  padding: 0.25em 0.5em;
+  border-radius: 0.25em;
+}
+
+.prose *:last-child {
+  margin-bottom: 0;
+}

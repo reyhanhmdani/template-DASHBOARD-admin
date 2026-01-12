@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tambah Penggalang Dana - Ayobuatbaik</title>
+
+    <!-- {{-- Fonts & Icons --}} -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- {{-- Tailwind CSS --}} -->
+    <link rel="stylesheet" href="../main.css">
+</head>
+
+<body class="bg-gray-100 font-poppins text-gray-800" style="zoom: 90%">
+
+    <!-- Overlay for Mobile -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
+
+    <div class="admin-container flex min-h-screen">
+        
+        <!-- SIDEBAR (Desktop) -->
+        <aside class="admin-sidebar fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg hidden lg:flex flex-col text-white">
+            <!-- Header -->
+            <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <!-- User Info -->
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="../Main.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="../programs/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-hand-holding-heart w-5 text-center"></i>
+                        <span>Program Donasi</span>
+                    </a>
+                    
+                    <a href="../kategori/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tags w-5 text-center"></i>
+                        <span>Kategori Donasi</span>
+                    </a>
+
+                    <a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-user-friends w-5 text-center"></i>
+                        <span>Penggalang Dana</span>
+                    </a>
+
+                    <a href="../kitab-chapter/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Bab</span>
+                    </a>
+
+                    <a href="../kitab-maqolah/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Maqolah</span>
+                    </a>
+
+                    <a href="../transactions/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-receipt w-5 text-center"></i>
+                        <span>Transaksi Donasi</span>
+                    </a>
+
+                    <a href="../sliders/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-images w-5 text-center"></i>
+                        <span>Sliders</span>
+                    </a>
+
+                    <a href="../berita/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-newspaper w-5 text-center"></i>
+                        <span>Berita</span>
+                    </a>
+
+                    <a href="../users/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-users w-5 text-center"></i>
+                        <span>Daftar Pengguna</span>
+                    </a>
+                </nav>
+
+                <!-- Logout -->
+                <div class="p-4 border-t border-gray-700">
+                    <button class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-red-600 transition-colors w-full text-left">
+                        <i class="fas fa-sign-out-alt w-5 text-center"></i>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar (Mobile) -->
+        <aside class="admin-sidebar--mobile fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg flex flex-col lg:hidden text-white">
+             <!-- Header -->
+             <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+                <!-- Close Button -->
+                <button id="mobile-sidebar-close" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+             <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+                 <nav class="flex-1 p-4 space-y-2">
+                     <a href="../Main.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-user-friends w-5 text-center"></i>
+                        <span>Penggalang Dana</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-content flex-1 flex flex-col min-h-screen transition-all duration-300">
+            <!-- Top Bar -->
+            <header class="bg-white shadow-sm border-b sticky top-0 z-30">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center space-x-4">
+                        <button id="mobile-menu-toggle" class="text-gray-600 hover:text-gray-900 lg:hidden">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <h1 class="text-xl font-bold text-gray-800">Tambah Penggalang Dana</h1>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden sm:flex items-center space-x-2 text-sm text-gray-600">
+                            <i class="fas fa-user-circle text-lg"></i>
+                            <span>Admin User</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="p-4 lg:p-6 space-y-6">
+                
+                <div class="max-w-7xl mx-auto mt-8">
+                     <div class="p-6">
+                        <form action="#" method="POST" enctype="multipart/form-data"
+                            class="space-y-5 bg-white p-6 shadow rounded-lg border border-gray-100">
+                            
+                            <div>
+                                <label class="block mb-2 font-medium text-gray-700">Nama</label>
+                                <input type="text" name="nama" required
+                                    class="w-full border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:border-blue-500 border">
+                            </div>
+                
+                            <div>
+                                <label class="block mb-2 font-medium text-gray-700">Tipe</label>
+                                <select name="tipe" class="w-full border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:border-blue-500 border">
+                                    <option value="individu">Individu</option>
+                                    <option value="yayasan">Yayasan</option>
+                                    <option value="komunitas">Komunitas</option>
+                                </select>
+                            </div>
+                
+                            <div>
+                                <label class="block mb-2 font-medium text-gray-700">Kontak (Opsional)</label>
+                                <input type="text" name="kontak" class="w-full border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:border-blue-500 border">
+                            </div>
+                
+                            <div>
+                                <label class="block mb-2 font-medium text-gray-700">Foto (Opsional)</label>
+                                <input type="file" name="foto" accept="image/*" class="w-full border-gray-300 rounded-lg px-3 py-2 bg-gray-50 border">
+                            </div>
+                
+                            <div class="flex justify-end pt-4">
+                                <a href="index.html" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 mr-2 transition">Batal</a>
+                                <button type="button" onclick="window.location.href='index.html'" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             // Sidebar Logic Reused
+             const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileSidebar = document.querySelector('.admin-sidebar--mobile');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const sidebarCloseBtn = document.getElementById('mobile-sidebar-close');
+
+            const openSidebar = () => {
+                mobileSidebar.classList.add('open');
+                mobileOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeSidebar = () => {
+                mobileSidebar.classList.remove('open');
+                mobileOverlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            };
+
+            if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openSidebar);
+            if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeSidebar);
+
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) closeSidebar();
+            });
+        });
+    </script>
+</body>
+
+</html>

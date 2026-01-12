@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Slider - Ayobuatbaik</title>
+
+    <!-- {{-- Fonts & Icons --}} -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- {{-- Tailwind CSS --}} -->
+    <link rel="stylesheet" href="../main.css">
+</head>
+
+<body class="bg-gray-100 font-poppins text-gray-800" style="zoom: 90%">
+
+    <!-- Overlay for Mobile -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
+
+    <div class="admin-container flex min-h-screen">
+        
+        <!-- SIDEBAR (Desktop) -->
+        <aside class="admin-sidebar fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg hidden lg:flex flex-col text-white">
+            <!-- Header -->
+            <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <!-- User Info -->
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="../Main.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="../programs/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-hand-holding-heart w-5 text-center"></i>
+                        <span>Program Donasi</span>
+                    </a>
+                    
+                    <a href="../kategori/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tags w-5 text-center"></i>
+                        <span>Kategori Donasi</span>
+                    </a>
+
+                    <a href="../penggalang-dana/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-user-friends w-5 text-center"></i>
+                        <span>Penggalang Dana</span>
+                    </a>
+
+                    <a href="../kitab-chapter/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Bab</span>
+                    </a>
+
+                    <a href="../kitab-maqolah/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Maqolah</span>
+                    </a>
+
+                    <a href="../transactions/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-receipt w-5 text-center"></i>
+                        <span>Transaksi Donasi</span>
+                    </a>
+
+                    <a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-images w-5 text-center"></i>
+                        <span>Sliders</span>
+                    </a>
+
+                    <a href="../berita/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-newspaper w-5 text-center"></i>
+                        <span>Berita</span>
+                    </a>
+
+                    <a href="../users/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-users w-5 text-center"></i>
+                        <span>Daftar Pengguna</span>
+                    </a>
+                </nav>
+
+                <!-- Logout -->
+                <div class="p-4 border-t border-gray-700">
+                    <button class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-red-600 transition-colors w-full text-left">
+                        <i class="fas fa-sign-out-alt w-5 text-center"></i>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar (Mobile) -->
+        <aside class="admin-sidebar--mobile fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg flex flex-col lg:hidden text-white">
+             <!-- Header -->
+             <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+                <!-- Close Button -->
+                <button id="mobile-sidebar-close" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+             <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+                 <nav class="flex-1 p-4 space-y-2">
+                     <a href="../Main.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-images w-5 text-center"></i>
+                        <span>Sliders</span>
+                    </a>
+
+                    <a href="../berita/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-newspaper w-5 text-center"></i>
+                        <span>Berita</span>
+                    </a>
+
+                    <a href="../users/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-users w-5 text-center"></i>
+                        <span>Daftar Pengguna</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-content flex-1 flex flex-col min-h-screen transition-all duration-300">
+            <!-- Top Bar -->
+            <header class="bg-white shadow-sm border-b sticky top-0 z-30">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center space-x-4">
+                        <button id="mobile-menu-toggle" class="text-gray-600 hover:text-gray-900 lg:hidden">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <h1 class="text-xl font-bold text-gray-800">Kelola Slider</h1>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                         <a href="http://ayobuatbaik.com" target="_blank" class="hidden sm:inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Lihat Website</span>
+                        </a>
+                        <div class="hidden sm:flex items-center space-x-2 text-sm text-gray-600">
+                            <i class="fas fa-user-circle text-lg"></i>
+                            <span>Admin User</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="p-4 lg:p-6 space-y-6">
+                
+                <div class="max-w-5xl mx-auto mt-8">
+                    <div class="bg-white rounded-xl shadow p-5 border border-gray-100">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">List Slider</h3>
+                
+                            <a href="form.html" class="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-plus"></i> Tambah Slider
+                            </a>
+                        </div>
+                
+                        <ul id="slider-sortable" class="space-y-2">
+                            <!-- Static Slider Item 1 -->
+                            <li data-id="1" class="bg-white border rounded-xl p-3 shadow-sm flex items-center gap-4 hover:bg-gray-50 cursor-move transition">
+                                <div class="w-24 h-16 rounded-md overflow-hidden bg-gray-100 flex-shrink-0">
+                                    <img src="https://placehold.co/600x400/2563EB/ffffff?text=Slide+1" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-gray-600 break-all">
+                                        <span class="font-thin">URL:</span> https://ayobuatbaik.com/program/peduli-gempa
+                                    </p>
+                                    <p class="text-sm text-gray-500">
+                                        <span class="font-medium">Alt:</span> Banner Gempa Cianjur
+                                    </p>
+                                </div>
+                                <div class="flex flex-col items-end gap-2 w-20 text-right">
+                                    <div class="text-gray-800 font-semibold text-lg">
+                                        #1
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <a href="form.html" class="text-blue-600 hover:text-blue-800">
+                                            <i class="fas fa-edit text-lg"></i>
+                                        </a>
+                                        <button type="button" onclick="confirmDelete(this)" class="text-red-600 hover:text-red-800">
+                                            <i class="fas fa-trash text-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <!-- Static Slider Item 2 -->
+                            <li data-id="2" class="bg-white border rounded-xl p-3 shadow-sm flex items-center gap-4 hover:bg-gray-50 cursor-move transition">
+                                <div class="w-24 h-16 rounded-md overflow-hidden bg-gray-100 flex-shrink-0">
+                                    <img src="https://placehold.co/600x400/059669/ffffff?text=Slide+2" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-gray-600 break-all">
+                                        <span class="font-thin">URL:</span> -
+                                    </p>
+                                    <p class="text-sm text-gray-500">
+                                        <span class="font-medium">Alt:</span> Banner Wakaf Al-Quran
+                                    </p>
+                                </div>
+                                <div class="flex flex-col items-end gap-2 w-20 text-right">
+                                    <div class="text-gray-800 font-semibold text-lg">
+                                        #2
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <a href="form.html" class="text-blue-600 hover:text-blue-800">
+                                            <i class="fas fa-edit text-lg"></i>
+                                        </a>
+                                        <button type="button" onclick="confirmDelete(this)" class="text-red-600 hover:text-red-800">
+                                            <i class="fas fa-trash text-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+
+                             <!-- Static Slider Item 3 -->
+                             <li data-id="3" class="bg-white border rounded-xl p-3 shadow-sm flex items-center gap-4 hover:bg-gray-50 cursor-move transition">
+                                <div class="w-24 h-16 rounded-md overflow-hidden bg-gray-100 flex-shrink-0">
+                                    <img src="https://placehold.co/600x400/DC2626/ffffff?text=Slide+3" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-gray-600 break-all">
+                                        <span class="font-thin">URL:</span> https://ayobuatbaik.com/event/ramadhan
+                                    </p>
+                                    <p class="text-sm text-gray-500">
+                                        <span class="font-medium">Alt:</span> Promo Ramadhan
+                                    </p>
+                                </div>
+                                <div class="flex flex-col items-end gap-2 w-20 text-right">
+                                    <div class="text-gray-800 font-semibold text-lg">
+                                        #3
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <a href="form.html" class="text-blue-600 hover:text-blue-800">
+                                            <i class="fas fa-edit text-lg"></i>
+                                        </a>
+                                        <button type="button" onclick="confirmDelete(this)" class="text-red-600 hover:text-red-800">
+                                            <i class="fas fa-trash text-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                
+                        <div class="mt-4">
+                            <!-- Pagination Mock -->
+                            <nav class="flex items-center justify-between text-sm text-gray-600">
+                                <p>Showing 3 items</p>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+    <script>
+        // SortableJS initialization
+        const sortable = new Sortable(document.getElementById('slider-sortable'), {
+            animation: 150,
+            onEnd: function() {
+                // Static demo - in real app this sends data to server
+                console.log("Reordered!");
+            }
+        });
+
+        // Delete Confirmation
+        function confirmDelete(button) {
+            Swal.fire({
+                title: 'Hapus slider ini?',
+                text: "Data tidak bisa dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire(
+                        'Terhapus!',
+                        'Slider berhasil dihapus.',
+                        'success'
+                    )
+                    // Remove from DOM for demo
+                    button.closest('li').remove();
+                }
+            })
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+             // Sidebar Logic Reused
+             const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileSidebar = document.querySelector('.admin-sidebar--mobile');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const sidebarCloseBtn = document.getElementById('mobile-sidebar-close');
+
+            const openSidebar = () => {
+                mobileSidebar.classList.add('open');
+                mobileOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeSidebar = () => {
+                mobileSidebar.classList.remove('open');
+                mobileOverlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            };
+
+            if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openSidebar);
+            if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeSidebar);
+
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) closeSidebar();
+            });
+        });
+    </script>
+</body>
+
+</html>

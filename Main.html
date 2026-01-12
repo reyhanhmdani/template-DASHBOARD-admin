@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Ayobuatbaik</title>
+
+    <!-- {{-- Fonts & Icons --}} -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- {{-- Tailwind CSS (CDN for Static Template) --}} -->
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+        }
+        .admin-sidebar {
+            transition: all 0.3s ease;
+        }
+        @media (min-width: 1024px) {
+            .admin-content {
+                margin-left: 16rem; /* w-64 */
+                transition: margin-left 0.3s ease;
+            }
+        }
+        .admin-sidebar--mobile {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .admin-sidebar--mobile.open {
+            transform: translateX(0);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-poppins text-gray-800" style="zoom: 90%">
+
+    <!-- Overlay for Mobile -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
+
+    <div class="admin-container flex min-h-screen">
+        
+        <!-- SIDEBAR (Desktop) -->
+        <aside class="admin-sidebar fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg hidden lg:flex flex-col text-white">
+            <!-- Header -->
+            <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <!-- User Info -->
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="Main.html" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="programs/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-hand-holding-heart w-5 text-center"></i>
+                        <span>Program Donasi</span>
+                    </a>
+                    
+                    <a href="kategori/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tags w-5 text-center"></i>
+                        <span>Kategori Donasi</span>
+                    </a>
+
+                    <a href="penggalang-dana/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-user-friends w-5 text-center"></i>
+                        <span>Penggalang Dana</span>
+                    </a>
+
+                    <a href="kitab-chapter/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Bab</span>
+                    </a>
+
+                    <a href="kitab-maqolah/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Maqolah</span>
+                    </a>
+
+                    <a href="transactions/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-receipt w-5 text-center"></i>
+                        <span>Transaksi Donasi</span>
+                    </a>
+
+                    <a href="sliders/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-images w-5 text-center"></i>
+                        <span>Sliders</span>
+                    </a>
+
+                    <a href="berita/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-newspaper w-5 text-center"></i>
+                        <span>Berita</span>
+                    </a>
+
+                    <a href="users/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-users w-5 text-center"></i>
+                        <span>Daftar Pengguna</span>
+                    </a>
+
+
+                </nav>
+
+                <!-- Logout -->
+                <div class="p-4 border-t border-gray-700">
+                    <button class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-red-600 transition-colors w-full text-left">
+                        <i class="fas fa-sign-out-alt w-5 text-center"></i>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar (Mobile) -->
+        <aside class="admin-sidebar--mobile fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg flex flex-col lg:hidden text-white">
+             <!-- Header -->
+             <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+                <!-- Close Button -->
+                <button id="mobile-sidebar-close" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+             <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <!-- Simplified Mobile Nav Links -->
+                    <a href="programs/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-hand-holding-heart w-5 text-center"></i>
+                        <span>Program Donasi</span>
+                    </a>
+                    
+                    <a href="kategori/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tags w-5 text-center"></i>
+                        <span>Kategori Donasi</span>
+                    </a>
+
+                    <a href="penggalang-dana/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-user-friends w-5 text-center"></i>
+                        <span>Penggalang Dana</span>
+                    </a>
+                     <a href="transactions/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-receipt w-5 text-center"></i>
+                        <span>Transaksi Donasi</span>
+                    </a>
+                     <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-users w-5 text-center"></i>
+                        <span>Daftar Pengguna</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-content flex-1 flex flex-col min-h-screen transition-all duration-300">
+            <!-- Top Bar -->
+            <header class="bg-white shadow-sm border-b sticky top-0 z-30">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center space-x-4">
+                        <button id="mobile-menu-toggle" class="text-gray-600 hover:text-gray-900 lg:hidden">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <h1 class="text-xl font-bold text-gray-800">Dashboard</h1>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden sm:flex items-center space-x-2 text-sm text-gray-600">
+                            <i class="fas fa-user-circle text-lg"></i>
+                            <span>Admin User</span>
+                        </div>
+                        <a href="#" target="_blank" class="bg-secondary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-goldDark transition-colors shadow-sm flex items-center">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            <span class="hidden sm:inline">Lihat Website</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="p-4 lg:p-6 space-y-6">
+                
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Total Programs -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between z-10 relative">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Program</p>
+                                <p class="text-2xl font-bold text-gray-800 mt-1">12</p>
+                            </div>
+                            <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600">
+                                <i class="fas fa-hand-holding-heart text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-xs text-green-600 font-medium z-10 relative">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            <span>4 Active programs</span>
+                        </div>
+                        <!-- Decor -->
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-blue-50 rounded-full opacity-50 group-hover:scale-110 transition-transform"></div>
+                    </div>
+        
+                    <!-- Total Donations -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between z-10 relative">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Donasi</p>
+                                <p class="text-2xl font-bold text-gray-800 mt-1">1,245</p>
+                            </div>
+                            <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center text-green-600">
+                                <i class="fas fa-donate text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-xs text-green-600 font-medium z-10 relative">
+                            <i class="fas fa-check-circle mr-1"></i>
+                            <span>Successful transactions</span>
+                        </div>
+                         <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-green-50 rounded-full opacity-50 group-hover:scale-110 transition-transform"></div>
+                    </div>
+        
+                    <!-- Total Amount -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between z-10 relative">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Dana</p>
+                                <p class="text-2xl font-bold text-gray-800 mt-1">
+                                    Rp 150.000.000
+                                </p>
+                            </div>
+                            <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600">
+                                <i class="fas fa-wallet text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-xs text-purple-600 font-medium z-10 relative">
+                            <i class="fas fa-chart-line mr-1"></i>
+                            <span>Terkumpul</span>
+                        </div>
+                         <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-purple-50 rounded-full opacity-50 group-hover:scale-110 transition-transform"></div>
+                    </div>
+        
+                    <!-- Total Users -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between z-10 relative">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Pengguna</p>
+                                <p class="text-2xl font-bold text-gray-800 mt-1">540</p>
+                            </div>
+                            <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center text-orange-600">
+                                <i class="fas fa-users text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-xs text-orange-600 font-medium z-10 relative">
+                            <i class="fas fa-user-plus mr-1"></i>
+                            <span>Registered users</span>
+                        </div>
+                         <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-orange-50 rounded-full opacity-50 group-hover:scale-110 transition-transform"></div>
+                    </div>
+                </div>
+        
+                <!-- Recent Activity Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Recent Donations -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-800">Donasi Terbaru</h3>
+                            <a href="#" class="text-xs text-secondary hover:text-goldDark font-semibold uppercase tracking-wider">
+                                Lihat semua
+                            </a>
+                        </div>
+        
+                        <div class="space-y-4">
+                            <!-- Item 1 -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center shadow-sm">
+                                        <span class="text-white text-sm font-bold">B</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-800">Budi Santoso</p>
+                                        <p class="text-xs text-gray-500 line-clamp-1">Bantuan Korban Bencana...</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-secondary">Rp 500.000</p>
+                                    <p class="text-[10px] text-gray-400">2 jam lalu</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="flex items-center justify-between p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="text-white text-sm font-bold">H</span>
+                                </div>
+                                <div class="flex-1 ml-4">
+                                    <p class="text-sm font-bold text-gray-800">Hamba Allah</p>
+                                    <p class="text-xs text-gray-500 line-clamp-1">Sedekah Jumat Berkah</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-secondary">Rp 100.000</p>
+                                    <p class="text-[10px] text-gray-400">5 jam lalu</p>
+                                </div>
+                            </div>
+
+                             <!-- Item 3 -->
+                             <div class="flex items-center justify-between p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="text-white text-sm font-bold">S</span>
+                                </div>
+                                <div class="flex-1 ml-4">
+                                    <p class="text-sm font-bold text-gray-800">Siti Aminah</p>
+                                    <p class="text-xs text-gray-500 line-clamp-1">Zakat Maal</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-secondary">Rp 2.500.000</p>
+                                    <p class="text-[10px] text-gray-400">1 hari lalu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <!-- Recent Programs -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-800">Program Terbaru</h3>
+                            <a href="#" class="text-xs text-secondary hover:text-goldDark font-semibold uppercase tracking-wider">
+                                Lihat semua
+                            </a>
+                        </div>
+        
+                        <div class="space-y-4">
+                             <!-- Program 1 -->
+                            <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer">
+                                <div class="w-16 h-12 bg-gray-300 rounded-lg bg-cover bg-center shrink-0" style="background-image: url('https://placehold.co/100x100?text=Msjd')"></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-gray-800 line-clamp-1">Pembangunan Masjid Al-Hidayah</p>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <div class="flex-1 bg-gray-200 rounded-full h-1.5">
+                                            <div class="bg-secondary h-1.5 rounded-full" style="width: 75%"></div>
+                                        </div>
+                                        <span class="text-[10px] text-gray-500 font-medium">75%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Program 2 -->
+                            <div class="flex items-center space-x-4 p-4 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-16 h-12 bg-gray-300 rounded-lg bg-cover bg-center shrink-0" style="background-image: url('https://placehold.co/100x100?text=Bjr')"></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-gray-800 line-clamp-1">Bantuan Banjir Demak</p>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <div class="flex-1 bg-gray-200 rounded-full h-1.5">
+                                            <div class="bg-secondary h-1.5 rounded-full" style="width: 45%"></div>
+                                        </div>
+                                        <span class="text-[10px] text-gray-500 font-medium">45%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 mb-8">
+                    <h3 class="text-lg font-bold text-gray-800 mb-6">Quick Actions</h3>
+        
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <a href="#" class="flex items-center space-x-3 p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors group">
+                            <div class="w-12 h-12 bg-blue-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800">Tambah Program</p>
+                                <p class="text-xs text-gray-500">Buat program baru</p>
+                            </div>
+                        </a>
+        
+                        <a href="#" class="flex items-center space-x-3 p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors group">
+                            <div class="w-12 h-12 bg-green-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-green-500/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-donate"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800">Kelola Donasi</p>
+                                <p class="text-xs text-gray-500">Cek transaksi</p>
+                            </div>
+                        </a>
+        
+                        <a href="#" class="flex items-center space-x-3 p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors group">
+                            <div class="w-12 h-12 bg-purple-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800">Data Pengguna</p>
+                                <p class="text-xs text-gray-500">Kelola donatur</p>
+                            </div>
+                        </a>
+        
+                        <a href="#" class="flex items-center space-x-3 p-4 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors group">
+                            <div class="w-12 h-12 bg-orange-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800">Preview Website</p>
+                                <p class="text-xs text-gray-500">Lihat website</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileSidebar = document.querySelector('.admin-sidebar--mobile');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const sidebarCloseBtn = document.getElementById('mobile-sidebar-close');
+
+            const openSidebar = () => {
+                mobileSidebar.classList.add('open');
+                mobileOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeSidebar = () => {
+                mobileSidebar.classList.remove('open');
+                mobileOverlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            };
+
+            // Toggle handlers
+            if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openSidebar);
+            if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeSidebar);
+
+            // Reset on resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) closeSidebar();
+            });
+        });
+    </script>
+</body>
+
+</html>

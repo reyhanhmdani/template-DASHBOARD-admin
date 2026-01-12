@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Donasi - Ayobuatbaik</title>
+
+    <!-- {{-- Fonts & Icons --}} -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- {{-- Tailwind CSS --}} -->
+    <link rel="stylesheet" href="../main.css">
+</head>
+
+<body class="bg-gray-100 font-poppins text-gray-800" style="zoom: 90%">
+
+    <!-- Overlay for Mobile -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
+
+    <div class="admin-container flex min-h-screen">
+        
+        <!-- SIDEBAR (Desktop) -->
+        <aside class="admin-sidebar fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg hidden lg:flex flex-col text-white">
+            <!-- Header -->
+            <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <!-- User Info -->
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="../Main.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="../programs/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-hand-holding-heart w-5 text-center"></i>
+                        <span>Program Donasi</span>
+                    </a>
+
+                    <a href="../kitab-chapter/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Bab</span>
+                    </a>
+
+                    <a href="../kitab-maqolah/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Maqolah</span>
+                    </a>
+
+                    <a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-receipt w-5 text-center"></i>
+                        <span>Transaksi Donasi</span>
+                    </a>
+
+                    <a href="../sliders/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-images w-5 text-center"></i>
+                        <span>Sliders</span>
+                    </a>
+
+                    <a href="../berita/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-newspaper w-5 text-center"></i>
+                        <span>Berita</span>
+                    </a>
+
+                    <a href="../users/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-users w-5 text-center"></i>
+                        <span>Daftar Pengguna</span>
+                    </a>
+                </nav>
+
+                <!-- Logout -->
+                <div class="p-4 border-t border-gray-700">
+                    <button class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-red-600 transition-colors w-full text-left">
+                        <i class="fas fa-sign-out-alt w-5 text-center"></i>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar (Mobile) -->
+        <aside class="admin-sidebar--mobile fixed inset-y-0 left-0 z-50 w-64 bg-primary shadow-lg flex flex-col lg:hidden text-white">
+             <!-- Header -->
+             <div class="flex items-center justify-between p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10">
+                        <i class="fas fa-hand-holding-heart text-secondary text-lg"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">
+                        <span class="text-secondary">Ayo</span>buatbaik
+                    </span>
+                </div>
+                <!-- Close Button -->
+                <button id="mobile-sidebar-close" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+             <div class="flex flex-col justify-between h-full overflow-y-auto hide-scrollbar">
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-medium truncate">Admin User</p>
+                            <p class="text-gray-300 text-[10px] truncate">admin@example.com</p>
+                        </div>
+                    </div>
+                </div>
+                 <nav class="flex-1 p-4 space-y-2">
+                     <a href="../Main.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                        <span>Dashboard</span>
+                    </a>
+                     <a href="../programs/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-hand-holding-heart w-5 text-center"></i>
+                        <span>Program Donasi</span>
+                    </a>
+                    <a href="../kitab-chapter/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Bab</span>
+                    </a>
+                    <a href="../kitab-maqolah/index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white hover:bg-gray-800 transition-colors opacity-75 hover:opacity-100">
+                        <i class="fas fa-book w-5 text-center"></i>
+                        <span>Kitab Maqolah</span>
+                    </a>
+                    <a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-white bg-gray-800 transition-colors">
+                        <i class="fas fa-receipt w-5 text-center"></i>
+                        <span>Transaksi Donasi</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-content flex-1 flex flex-col min-h-screen transition-all duration-300">
+            <!-- Top Bar -->
+            <header class="bg-white shadow-sm border-b sticky top-0 z-30">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center space-x-4">
+                        <button id="mobile-menu-toggle" class="text-gray-600 hover:text-gray-900 lg:hidden">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <h1 class="text-xl font-bold text-gray-800">Data Transaksi Donasi</h1>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                         <a href="http://ayobuatbaik.com" target="_blank" class="hidden sm:inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Lihat Website</span>
+                        </a>
+                        <div class="hidden sm:flex items-center space-x-2 text-sm text-gray-600">
+                            <i class="fas fa-user-circle text-lg"></i>
+                            <span>Admin User</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="p-4 lg:p-6 space-y-6">
+                
+                <div class="max-w-full mx-auto mt-4">
+                    <!-- Filter & Header -->
+                    <div class="bg-white rounded-xl shadow-sm p-3 md:p-4 border border-gray-100 mb-4">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-base md:text-lg font-semibold text-gray-900">Data Transaksi (366)</h3>
+            
+                                <a href="form.html" class="ml-1 inline-flex items-center gap-1 bg-green-500 text-white px-3 py-1 text-xs font-semibold rounded-lg hover:bg-green-600 transition">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Manual</span>
+                                </a>
+            
+                                <a href="#" class="ml-1 inline-flex items-center gap-1 bg-blue-600 text-white px-3 py-1 text-xs font-semibold rounded-lg hover:bg-blue-700 transition">
+                                    <i class="fas fa-download"></i>
+                                    <span>Ekspor CSV</span>
+                                </a>
+                            </div>
+            
+                            <div class="flex flex-col gap-2 items-stretch md:flex-row md:items-center text-sm">
+            
+                                <input type="text" placeholder="Kode/nama donatur..." class="w-full md:w-48 border px-3 py-1.5 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-secondary text-gray-600" />
+            
+                                <div class="flex w-full gap-2 md:w-auto">
+            
+                                    <div class="flex items-center gap-1 w-full md:w-40">
+                                        <select class="border rounded px-2 py-1.5 text-xs w-full text-gray-600 bg-white">
+                                            <option value="">Program</option>
+                                            <option value="1">YUK JADI ORANG TUA ASUH...</option>
+                                            <option value="2">WAKAF PRODUKTIF...</option>
+                                        </select>
+                                    </div>
+            
+                                    <div class="flex items-center gap-1 w-full md:w-28">
+                                        <select class="border rounded px-2 py-1.5 text-xs w-full text-gray-600 bg-white">
+                                            <option value="">Status</option>
+                                            <option value="success">Success</option>
+                                            <option value="pending">Pending</option>
+                                            <option value="failed">Failed</option>
+                                        </select>
+                                    </div>
+            
+                                    <div class="w-16">
+                                        <select class="border rounded px-2 py-1.5 text-xs w-full text-gray-600 bg-white">
+                                            <option value="15">15</option>
+                                            <option value="30">30</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="bg-secondary text-white px-3 py-1.5 text-xs font-medium rounded-md hover:bg-opacity-90 transition md:w-auto self-end md:self-auto">Terapkan</button>
+                            </div> 
+                        </div>
+                    </div>
+
+                    <!-- Desktop Table -->
+                    <div class="hidden md:block bg-white rounded-xl shadow-sm p-4 border border-gray-100">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 text-xs text-gray-700">
+                                <thead>
+                                    <tr class="text-left font-bold text-gray-600">
+                                        <th class="px-3 py-3">Kode</th>
+                                        <th class="px-3 py-3">Donatur (Nama, Email, HP)</th>
+                                        <th class="px-3 py-3">Program</th>
+                                        <th class="px-3 py-3 text-right">Nominal</th>
+                                        <th class="px-3 py-3 text-center">Status</th>
+                                        <th class="px-3 py-3 text-left">Waktu Donasi</th>
+                                        <th class="px-3 py-3 text-right"></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <!-- Item 1 -->
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-3 py-3 font-semibold text-gray-800 whitespace-nowrap">
+                                            DON-20260110194300-7951
+                                        </td>
+                                        <td class="px-3 py-3">
+                                            <p class="font-semibold text-gray-900">Ummu Zulfan</p>
+                                            <p class="text-[11px] text-gray-500"> | 08122755970</p>
+                                        </td>
+                                        <td class="px-3 py-3 text-xs uppercase text-gray-600 max-w-xs truncate">
+                                            YUK JADI ORANG TUA ASUH SANTRI PENGAHAFAL ...
+                                        </td>
+                                        <td class="px-3 py-3 font-bold text-right text-green-600 whitespace-nowrap">
+                                            Rp 50.000
+                                        </td>
+                                        <td class="px-3 py-3 text-center whitespace-nowrap">
+                                            <span class="px-3 py-1 inline-flex text-[11px] font-semibold rounded-full bg-green-100 text-green-800">
+                                                Success
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 text-[11px] text-gray-500 whitespace-nowrap">
+                                            10 Jan 2026 19:43
+                                        </td>
+                                        <td class="px-3 py-3 text-right">
+                                            <a href="form.html" class="text-blue-500 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 p-1.5 rounded transition-colors">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Item 2 -->
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-3 py-3 font-semibold text-gray-800 whitespace-nowrap">
+                                            DON-20260108170224-5890
+                                        </td>
+                                        <td class="px-3 py-3">
+                                            <p class="font-semibold text-gray-900">Hamba Allah</p>
+                                            <p class="text-[11px] text-gray-500">rey7dan7@gmail.com | 085761285875</p>
+                                        </td>
+                                        <td class="px-3 py-3 text-xs uppercase text-gray-600 max-w-xs truncate">
+                                            WAKAF PRODUKTIF KAWASAN DAKWAH KREATIF
+                                        </td>
+                                        <td class="px-3 py-3 font-bold text-right text-green-600 whitespace-nowrap">
+                                            Rp 2.000
+                                        </td>
+                                        <td class="px-3 py-3 text-center whitespace-nowrap">
+                                            <span class="px-3 py-1 inline-flex text-[11px] font-semibold rounded-full bg-green-100 text-green-800">
+                                                Success
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 text-[11px] text-gray-500 whitespace-nowrap">
+                                            08 Jan 2026 17:02
+                                        </td>
+                                        <td class="px-3 py-3 text-right">
+                                             <a href="form.html" class="text-blue-500 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 p-1.5 rounded transition-colors">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Item 3 -->
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-3 py-3 font-semibold text-gray-800 whitespace-nowrap">
+                                            DON-20260108045603-1810
+                                        </td>
+                                        <td class="px-3 py-3">
+                                            <p class="font-semibold text-gray-900">Hamba Allah</p>
+                                            <p class="text-[11px] text-gray-500">fauzulmunna06@gmail.com | 0895388729492</p>
+                                        </td>
+                                        <td class="px-3 py-3 text-xs uppercase text-gray-600 max-w-xs truncate">
+                                            AWALI HARIMU DENGAN RUTIN SEDEKAH SUBUH !
+                                        </td>
+                                        <td class="px-3 py-3 font-bold text-right text-green-600 whitespace-nowrap">
+                                            Rp 10.000
+                                        </td>
+                                        <td class="px-3 py-3 text-center whitespace-nowrap">
+                                            <span class="px-3 py-1 inline-flex text-[11px] font-semibold rounded-full bg-green-100 text-green-800">
+                                                Success
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 text-[11px] text-gray-500 whitespace-nowrap">
+                                            08 Jan 2026 04:56
+                                        </td>
+                                        <td class="px-3 py-3 text-right">
+                                             <a href="form.html" class="text-blue-500 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 p-1.5 rounded transition-colors">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                     <!-- Item 4 (Expired) -->
+                                     <tr class="hover:bg-gray-50">
+                                        <td class="px-3 py-3 font-semibold text-gray-800 whitespace-nowrap">
+                                            DON-20260107122704-2567
+                                        </td>
+                                        <td class="px-3 py-3">
+                                            <p class="font-semibold text-gray-900">Hamba Allah</p>
+                                            <p class="text-[11px] text-gray-500">siskawanti@gmail.com | 085725249800</p>
+                                        </td>
+                                        <td class="px-3 py-3 text-xs uppercase text-gray-600 max-w-xs truncate">
+                                            WARUNG MAKAN GRATIS UNTUK PEJUANG KELUAR...
+                                        </td>
+                                        <td class="px-3 py-3 font-bold text-right text-green-600 whitespace-nowrap">
+                                            Rp 300.000
+                                        </td>
+                                        <td class="px-3 py-3 text-center whitespace-nowrap">
+                                            <span class="px-3 py-1 inline-flex text-[11px] font-semibold rounded-full bg-red-100 text-red-800">
+                                                Expired
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 text-[11px] text-gray-500 whitespace-nowrap">
+                                            07 Jan 2026 12:27
+                                        </td>
+                                        <td class="px-3 py-3 text-right">
+                                             <a href="form.html" class="text-blue-500 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 p-1.5 rounded transition-colors">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Cards (Still here for mobile view) -->
+                    <div class="md:hidden space-y-3">
+                        <!-- Card 1 -->
+                        <div class="bg-white rounded-xl shadow p-3 border border-gray-100 space-y-2 text-sm">
+                            <div class="flex justify-between items-start pb-2 border-b">
+                                <div class="space-y-0.5">
+                                    <span class="text-xs font-medium text-gray-500">Kode: DON-20260110...</span>
+                                    <p class="text-xs text-gray-700">Program: **YUK JADI ORANG TUA...**</p>
+                                </div>
+                                <span class="px-2 py-0.5 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    Success
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">Nominal:</span>
+                                <span class="text-base font-bold text-green-600">Rp 50.000</span>
+                            </div>
+                            <div class="pt-2 border-t">
+                                <span class="text-xs text-gray-500 block">Donatur:</span>
+                                <p class="text-sm font-medium text-gray-900">Ummu Zulfan</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-1">
+                                 <div class="text-xs text-gray-500">
+                                    10 Jan 2026 19:43
+                                </div>
+                                <a href="form.html" class="text-blue-600 text-xs font-semibold">Edit</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="mt-4 flex items-center justify-between text-sm text-gray-600">
+                        <span>Showing 1 to 4 of 4 entries</span>
+                        <div class="flex gap-1">
+                            <button class="px-3 py-1 border rounded hover:bg-gray-50 disabled:opacity-50" disabled>Previous</button>
+                            <button class="px-3 py-1 bg-primary text-white rounded">1</button>
+                            <button class="px-3 py-1 border rounded hover:bg-gray-50 disabled:opacity-50" disabled>Next</button>
+                        </div>
+                     </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             // Sidebar Logic Reused
+             const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileSidebar = document.querySelector('.admin-sidebar--mobile');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const sidebarCloseBtn = document.getElementById('mobile-sidebar-close');
+
+            const openSidebar = () => {
+                mobileSidebar.classList.add('open');
+                mobileOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeSidebar = () => {
+                mobileSidebar.classList.remove('open');
+                mobileOverlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            };
+
+            if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openSidebar);
+            if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeSidebar);
+
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) closeSidebar();
+            });
+        });
+    </script>
+</body>
+
+</html>
