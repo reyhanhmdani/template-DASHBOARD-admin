@@ -66,7 +66,7 @@ Berikut adalah struktur utama dari template ini:
 ## 📝 Catatan Penting
 
 *   **Tailwind Config**: Konfigurasi tema (warna primary, font, dll) ada di `tailwind.config.js`.
-*   **Git Ignore**: Folder `node_modules` dan `dist` sudah di-ignore agar repository tetap ringan.
+
 
 ---
 &copy; 2026 Ayobuatbaik Template. All rights reserved.
